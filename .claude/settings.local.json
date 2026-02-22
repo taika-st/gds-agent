@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mem-appdev__find_memories_by_name",
+      "Bash(pip show:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)"
+    ]
+  }
+}

@@ -53,12 +53,18 @@ def translate_ids_to_identifiers(
     id_name="nodeId",
     node_identifier_output_name="nodeName",
 ):
-    if node_identifier_property is not None:
-        node_name_values = [
-            gds.util.asNode(node_id).get(node_identifier_property)
-            for node_id in results[id_name]
-        ]
-        results[node_identifier_output_name] = node_name_values
+    if node_identifier_property is None or results.empty:
+        return
+
+    node_ids = results[id_name].tolist()
+    df = gds.run_cypher(
+        f"UNWIND $ids AS nid "
+        f"MATCH (n) WHERE id(n) = nid "
+        f"RETURN id(n) AS nodeId, n.{node_identifier_property} AS name",
+        params={"ids": node_ids},
+    )
+    id_to_name = dict(zip(df["nodeId"], df["name"]))
+    results[node_identifier_output_name] = [id_to_name.get(nid) for nid in results[id_name]]
 
 
 def filter_identifiers(

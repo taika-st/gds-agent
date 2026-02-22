@@ -1,5 +1,6 @@
 # Environment files
 .envrc
+.env
 
 # Python cache
 __pycache__/
@@ -9,3 +10,6 @@ __pycache__/
 
 # Logs
 *.log
+
+# Dev Session Memories
+MEMORY_GRAPH_FRAMEWORK.md

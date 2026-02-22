@@ -5,7 +5,7 @@ from .node_translator import (
     translate_ids_to_identifiers,
 )
 
-from .algorithm_handler import AlgorithmHandler, clean_params
+from .algorithm_handler import AlgorithmHandler, clean_params, apply_result_limit
 from .gds import projected_graph_from_params
 
 logger = logging.getLogger("mcp_server_neo4j_gds")
@@ -43,13 +43,16 @@ class HDBSCANHandler(AlgorithmHandler):
         return hdbscan_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.hdbscan(
+        result = self.hdbscan(
             nodeProperty=arguments.get("nodeProperty"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             minClusterSize=arguments.get("minClusterSize"),
             samples=arguments.get("samples"),
             leafSize=arguments.get("leafSize"),
             nodeLabels=arguments.get("nodeLabels"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -67,10 +70,13 @@ class KCoreDecompositionHandler(AlgorithmHandler):
         return k_core_decomposition_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.k_core_decomposition(
+        result = self.k_core_decomposition(
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -92,12 +98,15 @@ class K1ColoringHandler(AlgorithmHandler):
         return k1_coloring_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.k_1_coloring(
+        result = self.k_1_coloring(
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             maxIterations=arguments.get("maxIterations"),
             minCommunitySize=arguments.get("minCommunitySize"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -117,7 +126,7 @@ class KMeansClusteringHandler(AlgorithmHandler):
         return kmeans_clustering_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.k_means_clustering(
+        result = self.k_means_clustering(
             nodeProperty=arguments.get("nodeProperty"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             k=arguments.get("k"),
@@ -128,6 +137,9 @@ class KMeansClusteringHandler(AlgorithmHandler):
             seedCentroids=arguments.get("seedCentroids"),
             computeSilhouette=arguments.get("computeSilhouette"),
             nodeLabels=arguments.get("nodeLabels"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -149,7 +161,7 @@ class LabelPropagationHandler(AlgorithmHandler):
         return label_propagation_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.label_propagation(
+        result = self.label_propagation(
             maxIterations=arguments.get("maxIterations"),
             nodeWeightProperty=arguments.get("nodeWeightProperty"),
             relationshipWeightProperty=arguments.get("relationshipWeightProperty"),
@@ -159,6 +171,9 @@ class LabelPropagationHandler(AlgorithmHandler):
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -178,7 +193,7 @@ class LeidenHandler(AlgorithmHandler):
         return leiden_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.leiden(
+        result = self.leiden(
             maxLevels=arguments.get("maxLevels"),
             gamma=arguments.get("gamma"),
             theta=arguments.get("theta"),
@@ -191,6 +206,9 @@ class LeidenHandler(AlgorithmHandler):
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -225,12 +243,15 @@ class LocalClusteringCoefficientHandler(AlgorithmHandler):
         return local_clustering_coefficient_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.local_clustering_coefficient(
+        result = self.local_clustering_coefficient(
             triangleCountProperty=arguments.get("triangleCountProperty"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodes=arguments.get("nodes"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -250,7 +271,7 @@ class LouvainHandler(AlgorithmHandler):
         return louvain_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.louvain(
+        result = self.louvain(
             relationshipWeightProperty=arguments.get("relationshipWeightProperty"),
             seedProperty=arguments.get("seedProperty"),
             maxLevels=arguments.get("maxLevels"),
@@ -264,6 +285,9 @@ class LouvainHandler(AlgorithmHandler):
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -307,7 +331,7 @@ class ModularityOptimizationHandler(AlgorithmHandler):
         return modularity_optimization_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.modularity_optimization(
+        result = self.modularity_optimization(
             maxIterations=arguments.get("maxIterations"),
             tolerance=arguments.get("tolerance"),
             seedProperty=arguments.get("seedProperty"),
@@ -317,6 +341,9 @@ class ModularityOptimizationHandler(AlgorithmHandler):
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -338,11 +365,14 @@ class StronglyConnectedComponentsHandler(AlgorithmHandler):
         return strongly_connected_components_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.strongly_connected_components(
+        result = self.strongly_connected_components(
             consecutiveIds=arguments.get("consecutiveIds"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -372,12 +402,15 @@ class TriangleCountHandler(AlgorithmHandler):
         return triangle_count_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.triangle_count(
+        result = self.triangle_count(
             maxDegree=arguments.get("maxDegree"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodes=arguments.get("nodes"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -399,7 +432,7 @@ class WeaklyConnectedComponentsHandler(AlgorithmHandler):
         return weakly_connected_components_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.weakly_connected_components(
+        result = self.weakly_connected_components(
             relationshipWeightProperty=arguments.get("relationshipWeightProperty"),
             seedProperty=arguments.get("seedProperty"),
             threshold=arguments.get("threshold"),
@@ -408,6 +441,9 @@ class WeaklyConnectedComponentsHandler(AlgorithmHandler):
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -429,7 +465,7 @@ class ApproximateMaximumKCutHandler(AlgorithmHandler):
         return approximate_maximum_k_cut_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.approximate_maximum_k_cut(
+        result = self.approximate_maximum_k_cut(
             k=arguments.get("k"),
             iterations=arguments.get("iterations"),
             vnsMaxNeighborhoodOrder=arguments.get("vnsMaxNeighborhoodOrder"),
@@ -438,6 +474,9 @@ class ApproximateMaximumKCutHandler(AlgorithmHandler):
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -463,11 +502,14 @@ class SpeakerListenerLabelPropagationHandler(AlgorithmHandler):
         return speaker_listener_label_propagation_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.speaker_listener_label_propagation(
+        result = self.speaker_listener_label_propagation(
             maxIterations=arguments.get("maxIterations"),
             minAssociationStrength=arguments.get("minAssociationStrength"),
             partitioning=arguments.get("partitioning"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )

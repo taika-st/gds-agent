@@ -1,7 +1,7 @@
 import logging
 from typing import Dict, Any
 
-from .algorithm_handler import AlgorithmHandler, clean_params
+from .algorithm_handler import AlgorithmHandler, clean_params, apply_result_limit
 from .gds import projected_graph_from_params
 from .node_translator import (
     translate_ids_to_identifiers,
@@ -65,7 +65,7 @@ class NodeSimilarityHandler(AlgorithmHandler):
         return node_similarity_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.node_similarity(
+        result = self.node_similarity(
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             sourceNodeFilter=arguments.get("sourceNodeFilter"),
             targetNodeFilter=arguments.get("targetNodeFilter"),
@@ -81,6 +81,9 @@ class NodeSimilarityHandler(AlgorithmHandler):
             useComponents=arguments.get("useComponents"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -138,7 +141,7 @@ class KNearestNeighborsHandler(AlgorithmHandler):
         return k_nearest_neighbors_result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.k_nearest_neighbors(
+        result = self.k_nearest_neighbors(
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             sourceNodeFilter=arguments.get("sourceNodeFilter"),
             targetNodeFilter=arguments.get("targetNodeFilter"),
@@ -154,4 +157,7 @@ class KNearestNeighborsHandler(AlgorithmHandler):
             seedTargetNodes=arguments.get("seedTargetNodes"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )

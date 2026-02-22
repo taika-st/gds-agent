@@ -54,6 +54,15 @@ centrality_tool_definitions = [
                     "items": {"type": "string"},
                     "description": "The relationships types used to project and run article rank on. Relationship types of different type will be ignored. Do not specify to run for all relationship types",
                 },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
+                },
             },
             "required": [],
         },
@@ -114,6 +123,15 @@ centrality_tool_definitions = [
                 "relationshipWeightProperty": {
                     "type": "string",
                     "description": "Property of the relationship to use for weighting. If not specified, all relationships are treated equally.",
+                },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
                 },
             },
             "required": [],
@@ -211,6 +229,15 @@ centrality_tool_definitions = [
                     "type": "boolean",
                     "description": "If true, uses the Wasserman-Faust formula for closeness centrality. ",
                 },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
+                },
             },
             "required": [],
         },
@@ -247,6 +274,15 @@ centrality_tool_definitions = [
                 "relationshipWeightProperty": {
                     "type": "string",
                     "description": "Property of the relationship to use for weighting. If not specified, all relationships are treated equally.",
+                },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
                 },
             },
             "required": [],
@@ -308,6 +344,15 @@ centrality_tool_definitions = [
                     "Supported values are None, MinMax, Max, Mean, Log, and StdScore. "
                     "To apply scaler-specific configuration, use the Map syntax: {scaler: 'name', ...}.",
                 },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
+                },
             },
         },
     ),
@@ -353,6 +398,15 @@ centrality_tool_definitions = [
                     "type": "array",
                     "items": {"type": "string"},
                 },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
+                },
             },
             "required": [],
         },
@@ -382,6 +436,15 @@ centrality_tool_definitions = [
                 "nodeIdentifierProperty": {
                     "type": "string",
                     "description": "Property name to use for identifying nodes (e.g., 'name', 'Name', 'title'). Use get_node_properties_keys to find available properties.",
+                },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
                 },
             },
             "required": [],
@@ -430,6 +493,15 @@ centrality_tool_definitions = [
                     "type": "string",
                     "enum": ["AUTO", "RANGE", "DEGREE"],
                     "description": "The partitioning scheme used to divide the work between threads. Available options are AUTO, RANGE, DEGREE.",
+                },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
                 },
             },
             "required": [],

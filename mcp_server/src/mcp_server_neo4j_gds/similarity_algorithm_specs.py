@@ -90,6 +90,15 @@ similarity_tool_definitions = [
                     "items": {"type": "string"},
                     "description": "The relationships types used to project and run Node Similarity on. Relationship types of different type will be ignored. Do not specify to run for all relationship types",
                 },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
+                },
             },
         },
     ),
@@ -196,6 +205,15 @@ similarity_tool_definitions = [
                     "type": "array",
                     "items": {"type": "string"},
                     "description": "The relationships types used to project and run k-nearest neighbors on. Relationship types of different type will be ignored. Do not specify to run for all relationship types",
+                },
+                "resultLimit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return. Results are sorted by score before limiting. For large graphs, use this to return only the top N results.",
+                },
+                "sortDirection": {
+                    "type": "string",
+                    "enum": ["desc", "asc"],
+                    "description": "Sort direction for results when resultLimit is used. 'desc' (default) returns highest scores first, 'asc' returns lowest first.",
                 },
             },
             "required": ["nodeProperties"],

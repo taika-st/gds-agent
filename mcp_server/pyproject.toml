@@ -1,6 +1,6 @@
 [project]
-name = "gds-agent"
-version = "0.5.1"
+name = "gds-agent-native"
+version = "0.7.0"
 description = "Neo4j GDS MCP Server"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,14 +19,14 @@ dependencies = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/neo4j-contrib/gds-agent"
+"Homepage" = "https://github.com/taika-st/gds-agent"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.scripts]
-gds-agent = "mcp_server_neo4j_gds:main"
+gds-agent-native = "mcp_server_neo4j_gds:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mcp_server_neo4j_gds"]
@@ -44,5 +44,16 @@ dev = [
     "twine>=6.1.0",
 ]
 
+[tool.uv]
+dev-dependencies = [
+    "ruff>=0.12.2",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=0.23.0",
+    "pytest-docker>=3.2.3",
+    "neo4j>=5.0.0",
+    "twine>=6.1.0",
+]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+testpaths = ["tests"]

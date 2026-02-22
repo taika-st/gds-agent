@@ -1,7 +1,7 @@
 import logging
 from typing import Any, Dict
 
-from .algorithm_handler import AlgorithmHandler, clean_params
+from .algorithm_handler import AlgorithmHandler, clean_params, apply_result_limit
 from .gds import projected_graph_from_params
 
 from .node_translator import (
@@ -52,7 +52,7 @@ class ArticleRankHandler(AlgorithmHandler):
         return article_ranks
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.article_rank(
+        result = self.article_rank(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             sourceNodes=arguments.get("sourceNodes"),
@@ -62,6 +62,9 @@ class ArticleRankHandler(AlgorithmHandler):
             tolerance=arguments.get("tolerance"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -107,13 +110,16 @@ class BetweennessCentralityHandler(AlgorithmHandler):
         return centrality
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.betweenness_centrality(
+        result = self.betweenness_centrality(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             samplingSize=arguments.get("samplingSize"),
             relationshipWeightProperty=arguments.get("relationshipWeightProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -189,12 +195,15 @@ class ClosenessCentralityHandler(AlgorithmHandler):
         return centrality
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.closeness_centrality(
+        result = self.closeness_centrality(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             useWassermanFaust=arguments.get("useWassermanFaust"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -220,13 +229,16 @@ class DegreeCentralityHandler(AlgorithmHandler):
         return centrality
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.degree_centrality(
+        result = self.degree_centrality(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             orientation=arguments.get("orientation"),
             relationshipWeightProperty=arguments.get("relationshipWeightProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -271,7 +283,7 @@ class EigenvectorCentralityHandler(AlgorithmHandler):
         return centrality
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.eigenvector_centrality(
+        result = self.eigenvector_centrality(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             maxIterations=arguments.get("maxIterations"),
@@ -281,6 +293,9 @@ class EigenvectorCentralityHandler(AlgorithmHandler):
             scaler=arguments.get("scaler"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -324,7 +339,7 @@ class PageRankHandler(AlgorithmHandler):
         return pageranks
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.pagerank(
+        result = self.pagerank(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             sourceNodes=arguments.get("sourceNodes"),
@@ -333,6 +348,9 @@ class PageRankHandler(AlgorithmHandler):
             tolerance=arguments.get("tolerance"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -353,11 +371,14 @@ class HarmonicCentralityHandler(AlgorithmHandler):
         return centrality
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.harmonic_centrality(
+        result = self.harmonic_centrality(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
 
 
@@ -382,7 +403,7 @@ class HITSHandler(AlgorithmHandler):
         return result
 
     def execute(self, arguments: Dict[str, Any]) -> Any:
-        return self.hits(
+        result = self.hits(
             nodes=arguments.get("nodes"),
             nodeIdentifierProperty=arguments.get("nodeIdentifierProperty"),
             hitsIterations=arguments.get("hitsIterations"),
@@ -391,4 +412,7 @@ class HITSHandler(AlgorithmHandler):
             partitioning=arguments.get("partitioning"),
             nodeLabels=arguments.get("nodeLabels"),
             relTypes=arguments.get("relTypes"),
+        )
+        return apply_result_limit(
+            result, arguments.get("resultLimit"), arguments.get("sortDirection", "desc")
         )
